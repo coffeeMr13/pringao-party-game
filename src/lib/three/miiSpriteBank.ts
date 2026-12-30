@@ -1,5 +1,7 @@
 "use client";
 
+import { assetUrl } from "@/lib/assetPath";
+
 type Listener = () => void;
 
 const imgCache = new Map<string, HTMLImageElement | null>();
@@ -35,7 +37,7 @@ export function getSpriteImage(url: string): HTMLImageElement | null {
     pending.delete(url);
     imgCache.set(url, null);
   };
-  img.src = url;
+  img.src = assetUrl(url);
   return null;
 }
 

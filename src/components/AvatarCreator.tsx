@@ -41,6 +41,7 @@ import {
   SKIN_TONES,
   createRandomAvatar,
 } from "@/lib/avatarPresets";
+import { assetUrl } from "@/lib/assetPath";
 import { processSelfieFile } from "@/lib/imageUtils";
 import {
   isMusicEnabled,
@@ -513,7 +514,7 @@ export function AvatarCreator({
                         >
                           {eye.sprite ? (
                             <img
-                              src={`/mii-parts/eyes/${eye.sprite}.png`}
+                              src={assetUrl(`/mii-parts/eyes/${eye.sprite}.png`)}
                               alt=""
                               className="w-8 h-6 object-contain"
                             />

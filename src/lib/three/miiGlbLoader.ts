@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
+import { assetUrl } from "@/lib/assetPath";
 
 export interface MiiGlbTemplate {
   scene: THREE.Object3D;
@@ -67,7 +68,7 @@ export function loadMiiGlbTemplate(): Promise<MiiGlbTemplate> {
   loadingPromise = new Promise<MiiGlbTemplate>((resolve, reject) => {
     const loader = new GLTFLoader();
     loader.load(
-      "/models/mii_base.glb",
+      assetUrl("/models/mii_base.glb"),
       (gltf) => {
         let slickHairGeo: THREE.BufferGeometry | null = null;
         let goateeGeo: THREE.BufferGeometry | null = null;

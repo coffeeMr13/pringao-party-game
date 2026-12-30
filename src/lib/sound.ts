@@ -1,5 +1,6 @@
 "use client";
 
+import { assetUrl } from "@/lib/assetPath";
 import type { DifficultyLevel } from "@/types/game";
 
 export type BgmScene = "off" | "creator" | "lobby" | "voting";
@@ -447,7 +448,7 @@ export function playSafeFanfare(): void {
 function syncBgmPlayback(): void {
   if (typeof window === "undefined") return;
   if (!bgmAudio) {
-    bgmAudio = new Audio("/audio/tomodachi_bgm.mp3");
+    bgmAudio = new Audio(assetUrl("/audio/tomodachi_bgm.mp3"));
     bgmAudio.loop = true;
     bgmAudio.preload = "auto";
   }

@@ -71,7 +71,9 @@ export function LobbyScreen({
   const handleShareLink = async () => {
     unlockAudio();
     playPop();
-    const url = `${window.location.origin}/?room=${room.code}`;
+    const shareUrl = new URL(window.location.href);
+    shareUrl.search = `?room=${room.code}`;
+    const url = shareUrl.toString();
     if (navigator.share) {
       try {
         await navigator.share({

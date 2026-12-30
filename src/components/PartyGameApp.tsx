@@ -20,7 +20,6 @@ import {
   normalizeAvatar,
   normalizeCode,
 } from "@/lib/roomLogic";
-import { isFirebaseConfigured } from "@/lib/firebase";
 import { roomService } from "@/lib/roomService";
 import {
   playJoinChime,
@@ -232,12 +231,6 @@ export function PartyGameApp() {
   };
 
   const handleValidateJoinCode = async (code: string) => {
-    if (!isFirebaseConfigured) {
-      setJoinError(
-        "Conecta Firebase (NEXT_PUBLIC_FIREBASE_*) en Vercel para activar las salas multijugador en tiempo real."
-      );
-      return;
-    }
     setIsCheckingCode(true);
     setJoinError(null);
     try {
@@ -260,12 +253,6 @@ export function PartyGameApp() {
   };
 
   const handleConfirmCharacter = async (name: string, avatar: AvatarConfig) => {
-    if (!isFirebaseConfigured) {
-      setCreatorError(
-        "Conecta Firebase (NEXT_PUBLIC_FIREBASE_*) en Vercel para activar las salas multijugador en tiempo real."
-      );
-      return;
-    }
     const pid = myPlayerId || getOrCreatePlayerId();
     setMyPlayerId(pid);
     setSavedName(name);
