@@ -1,0 +1,129 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      ".read": false,
+      ".write": false,
+      "$roomCode": {
+        ".read": "auth != null && $roomCode.matches(/^[A-Z2-9]{4}$/)",
+        ".write": "auth != null && $roomCode.matches(/^[A-Z2-9]{4}$/)",
+        ".validate": "newData.hasChildren(['code', 'hostId', 'phase', 'roundNumber', 'settings', 'players']) && newData.child('code').val() === $roomCode",
+        "code": {
+          ".validate": "newData.isString() && newData.val() === $roomCode"
+        },
+        "hostId": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 36"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() > 0"
+        },
+        "phase": {
+          ".validate": "newData.isString() && newData.val().matches(/^(lobby|voting|countdown|reveal)$/)"
+        },
+        "roundNumber": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500"
+        },
+        "settings": {
+          ".validate": "newData.hasChildren(['difficulty', 'allowSelfVote', 'timerSeconds'])",
+          "difficulty": {
+            ".validate": "newData.isString() && newData.val().matches(/^(normal|picante|caotico)$/)"
+          },
+          "allowSelfVote": {
+            ".validate": "newData.isBoolean()"
+          },
+          "timerSeconds": {
+            ".validate": "newData.isNumber() && (newData.val() === 0 || newData.val() === 20 || newData.val() === 30)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "themeChangedAt": {
+          ".validate": "newData.val() === null || newData.isNumber()"
+        },
+        "activePairEvent": {
+          ".validate": "newData.val() === null || newData.hasChildren(['id', 'kind', 'actorAId', 'actorBId', 'startedAt', 'durationMs'])"
+        },
+        "players": {
+          "$playerId": {
+            ".validate": "$playerId.matches(/^[A-Za-z0-9_-]{3,36}$/) && newData.hasChildren(['id', 'name', 'avatar'])",
+            "id": {
+              ".validate": "newData.isString() && newData.val() === $playerId"
+            },
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 14"
+            },
+            "avatar": {
+              "selfieDataUrl": {
+                ".validate": "newData.val() === null || (newData.isString() && newData.val().length <= 45000 && newData.val().beginsWith('data:image/jpeg;base64,'))"
+              }
+            },
+            "isHost": {
+              ".validate": "newData.isBoolean()"
+            },
+            "isBot": {
+              ".validate": "newData.isBoolean()"
+            },
+            "joinedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "redScreenCount": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500"
+            }
+          }
+        },
+        "currentQuestion": {
+          ".validate": "newData.val() === null || newData.hasChildren(['id', 'level', 'text'])"
+        },
+        "usedQuestionIds": {
+          "$idx": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          }
+        },
+        "disabledQuestionIds": {
+          "$idx": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          }
+        },
+        "customQuestions": {
+          "$idx": {
+            ".validate": "newData.hasChildren(['id', 'level', 'text'])",
+            "id": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "level": {
+              ".validate": "newData.isString() && newData.val().matches(/^(normal|picante|caotico)$/)"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 120"
+            },
+            "isCustom": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "votes": {
+          "$voterId": {
+            ".validate": "newData.isString() && root.child('rooms').child($roomCode).child('players').child($voterId).exists() && root.child('rooms').child($roomCode).child('players').child(newData.val()).exists()"
+          }
+        },
+        "roundStartedAt": {
+          ".validate": "newData.val() === null || newData.isNumber()"
+        },
+        "countdownStartedAt": {
+          ".validate": "newData.val() === null || newData.isNumber()"
+        },
+        "reveal": {
+          ".validate": "newData.val() === null || newData.hasChildren(['winnerIds', 'maxVotes', 'totalVotes', 'noVotes'])"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

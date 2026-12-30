@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-fredoka), "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), "Nunito", ui-rounded, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #31251A;
+    background-color: #FFF4D2;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+
+  /* Guarantee >= 16px on form controls so iOS Safari never auto-zooms */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Authentic Tomodachi Life cream wallpaper with faint geometric squiggle doodles */
+.tomodachi-wallpaper {
+  background-color: #FFF4D2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23F3DFAA' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 36 Q38 14 54 32 T84 26'/%3E%3Ccircle cx='138' cy='42' r='14'/%3E%3Crect x='26' y='112' width='34' height='16' rx='8' transform='rotate(-22 43 120)'/%3E%3Cpath d='M122 118 L142 146 L104 146 Z'/%3E%3Cpath d='M104 82 Q122 66 144 82'/%3E%3Ccircle cx='78' cy='158' r='9'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.safe-area-shell {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
