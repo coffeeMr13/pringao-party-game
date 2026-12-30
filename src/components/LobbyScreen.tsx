@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Bot,
   Check,
   Copy,
   ListChecks,
@@ -27,10 +26,8 @@ import {
 interface LobbyScreenProps {
   room: RoomState;
   myPlayerId: string;
-  isLiveMode: boolean;
   onUpdateSettings: (patch: Partial<RoomSettings>) => void;
   onStartGame: () => void;
-  onAddBot: () => void;
   onTapPlayer: (targetPlayerId: string) => void;
   onLeaveRoom: () => void;
   onOpenSettings: (tab: "rules" | "questions") => void;
@@ -42,10 +39,8 @@ const DIFFICULTIES: DifficultyLevel[] = ["normal", "picante", "caotico"];
 export function LobbyScreen({
   room,
   myPlayerId,
-  isLiveMode,
   onUpdateSettings,
   onStartGame,
-  onAddBot,
   onTapPlayer,
   onLeaveRoom,
   onOpenSettings,
@@ -185,8 +180,8 @@ export function LobbyScreen({
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          {room.roundNumber > 0 && (
+        {room.roundNumber > 0 && (
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -197,21 +192,8 @@ export function LobbyScreen({
             >
               <Trophy className="w-3.5 h-3.5" />
             </button>
-          )}
-          {!isLiveMode && isHost && players.length < MAX_PLAYERS && (
-            <button
-              type="button"
-              onClick={() => {
-                playPop();
-                onAddBot();
-              }}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#FFF4D2] border-2 border-[#E4B74D] text-[#7A4B00] font-display font-bold text-xs active:scale-95 cursor-pointer touch-manipulation"
-            >
-              <Bot className="w-3.5 h-3.5 text-[#FF7A00]" />
-              + Bot
-            </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Host Controls OR Guest Status Card */}
@@ -276,10 +258,8 @@ export function LobbyScreen({
 
           {!canStart && (
             <p className="text-center text-xs font-bold text-[#8C6D43]">
-              Mínimo 2 jugadores.{" "}
-              {!isLiveMode
-                ? "Pulsa «+ Bot» arriba o entra desde otra pestaña."
-                : "Comparte el código con tus amigos."}
+              Comparte el código o el enlace con tus amigos (mínimo 2 jugadores
+              para empezar).
             </p>
           )}
         </div>

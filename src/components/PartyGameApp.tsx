@@ -20,7 +20,8 @@ import {
   normalizeAvatar,
   normalizeCode,
 } from "@/lib/roomLogic";
-import { isLiveRealtimeMode, roomService } from "@/lib/roomService";
+import { isFirebaseConfigured } from "@/lib/firebase";
+import { roomService } from "@/lib/roomService";
 import {
   playJoinChime,
   playMiiSpeech,
@@ -231,6 +232,12 @@ export function PartyGameApp() {
   };
 
   const handleValidateJoinCode = async (code: string) => {
+    if (!isFirebaseConfigured) {
+      setJoinError(
+        "Conecta Firebase (NEXT_PUBLIC_FIREBASE_*) en Vercel para activar las salas multijugador en tiempo real."
+      );
+      return;
+    }
     setIsCheckingCode(true);
     setJoinError(null);
     try {
@@ -253,6 +260,12 @@ export function PartyGameApp() {
   };
 
   const handleConfirmCharacter = async (name: string, avatar: AvatarConfig) => {
+    if (!isFirebaseConfigured) {
+      setCreatorError(
+        "Conecta Firebase (NEXT_PUBLIC_FIREBASE_*) en Vercel para activar las salas multijugador en tiempo real."
+      );
+      return;
+    }
     const pid = myPlayerId || getOrCreatePlayerId();
     setMyPlayerId(pid);
     setSavedName(name);
@@ -362,13 +375,6 @@ export function PartyGameApp() {
     roomService.returnToLobby(activeRoomCode).catch(() => {});
   }, [activeRoomCode]);
 
-  const handleAddBot = useCallback(() => {
-    if (!activeRoomCode) return;
-    unlockAudio();
-    playMiiSpeech(`bot-${Date.now() % 97}`, "curious");
-    roomService.addDemoBot(activeRoomCode).catch(() => {});
-  }, [activeRoomCode]);
-
   const handleTapPlayerInRoom = useCallback(
     (targetPlayerId: string) => {
       if (!activeRoomCode || !myPlayerId || targetPlayerId === myPlayerId) {
@@ -426,16 +432,9 @@ export function PartyGameApp() {
 
   return (
     <div className="min-h-[100dvh] w-full flex flex-col safe-area-shell">
-      {/* Minimal Nintendo-Style Corner Utility Strip (No AI SaaS Top Bar!) */}
+      {/* Clean Minimal Nintendo-Style Corner Audio Strip */}
       {!isRedScreenActive && !isCountdownActive && view !== "creator" && (
-        <div className="w-full max-w-md mx-auto flex items-center justify-between mb-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#8A6D43]">
-            <span
-              className={`w-2 h-2 rounded-full ${isLiveRealtimeMode ? "bg-[#25B865]" : "bg-[#FF7A00]"}`}
-            />
-            {isLiveRealtimeMode ? "Online" : "Demo local"}
-          </span>
-
+        <div className="w-full max-w-md mx-auto flex items-center justify-end mb-2">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -501,10 +500,8 @@ export function PartyGameApp() {
                 <LobbyScreen
                   room={room}
                   myPlayerId={myPlayerId}
-                  isLiveMode={isLiveRealtimeMode}
                   onUpdateSettings={handleUpdateSettings}
                   onStartGame={handleStartOrNextRound}
-                  onAddBot={handleAddBot}
                   onTapPlayer={handleTapPlayerInRoom}
                   onLeaveRoom={handleLeaveRoom}
                   onOpenSettings={(tab) => setSettingsModal({ open: true, tab })}

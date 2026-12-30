@@ -254,10 +254,6 @@ export const firebaseRoomService = {
     await update(ref(db), updates);
   },
 
-  async addDemoBot(_code: string): Promise<void> {
-    // Bots are only used in Local Demo Mode
-  },
-
   async triggerPairEvent(
     code: string,
     actorAId?: string,
